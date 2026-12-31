@@ -46,6 +46,11 @@ CONF_OPTION(protocol,
      * of the protocol name.
      */
 )
+CONF_OPTION(mosh_port,
+    VALUE_TYPE(INT),
+    DEFAULT_INT(0),
+    SAVE_KEYWORD("MoshPort"),
+)
 CONF_OPTION(addressfamily,
     VALUE_TYPE(INT),
     DEFAULT_INT(ADDRTYPE_UNSPEC),

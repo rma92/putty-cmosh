@@ -2591,6 +2591,15 @@ void setup_config_box(struct controlbox *b, bool midsession,
 
     }
 
+    if (!midsession && backend_vt_from_proto(PROT_MOSH)) {
+        ctrl_settitle(b, "Connection/Mosh", "Options controlling Mosh");
+        s = ctrl_getset(b, "Connection/Mosh", "udp",
+                        "Mosh UDP settings");
+        ctrl_editbox(s, "UDP port (0 for server default)", 'u', 20,
+                     HELPCTX(no_help), conf_editbox_handler,
+                     I(CONF_mosh_port), ED_INT);
+    }
+
     if (!midsession) {
         /*
          * The Connection/Proxy panel.

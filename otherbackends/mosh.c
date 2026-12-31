@@ -202,11 +202,20 @@ static inline InteractionReadySeat mosh_wrap_real_seat(Mosh *mosh)
     return iseat;
 }
 
-static char *mosh_build_remote_command(const char *server, const char *locale)
+static char *mosh_build_remote_command(Conf *conf, const char *server,
+                                      const char *locale)
 {
     char command[1024];
+    char port_range[16];
+    int port = conf_get_int(conf, CONF_mosh_port);
 
-    if (cmosh_build_remote_command(server, NULL, locale, 0, 0, 0,
+    if (port < 0 || port > 65535 ||
+        (port != 0 && snprintf(port_range, sizeof(port_range), "%d:%d",
+                               port, port) >= sizeof(port_range)))
+        return NULL;
+
+    if (cmosh_build_remote_command(server, port ? port_range : NULL,
+                                   locale, 0, 0, 0,
                                    command, sizeof(command)) != 0)
         return NULL;
     return dupstr(command);
@@ -1077,7 +1086,7 @@ static char *mosh_init(const BackendVtable *vt, Seat *seat,
     }
     mosh->exitcode = INT_MAX;
 
-    mosh->bootstrap_command = mosh_build_remote_command("mosh-server",
+    mosh->bootstrap_command = mosh_build_remote_command(conf, "mosh-server",
                                                         "en_US.UTF-8");
     if (!mosh->bootstrap_command) {
         mosh_free(&mosh->backend);

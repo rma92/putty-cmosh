@@ -71,6 +71,8 @@ cmake_install.cmake
 /.bmake
 /build.log
 /build.out
+/build*/
+/release/
 /empty.h
 Makefile
 !/contrib/cygtermd/Makefile
